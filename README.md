@@ -1,20 +1,9 @@
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=222222&height=80&section=header&text=tmenu&fontSize=52&fontColor=bbbbbb&fontAlignY=72&animation=fadeIn" alt="tmenu header">
-  <br>
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=14&pause=1200&color=5599bb&center=true&vCenter=true&width=600&lines=Minimal+X11+menu+launcher;Small+source.+No+runtime+dependencies;Compile-time+configuration+only" alt="tmenu typing">
-  <br>
-  <img src="https://raw.githubusercontent.com/tinyopsec/assets/main/tmenu/tmenu.svg" style="width: 65%; height: auto;" alt="tmenu logo">
-</div>
+# tmenu
 
-<p align="center">
-  <img src="https://img.shields.io/badge/license-MIT-005577?style=flat&labelColor=222222&logo=opensourceinitiative&logoColor=005577" alt="license MIT">
-  <img src="https://img.shields.io/badge/236%20lines-5599bb?style=flat&label=source&labelColor=222222&logo=files&logoColor=5599bb" alt="236 lines">
-  <img src="https://img.shields.io/badge/%7E3%20MB%20RAM-5599bb?style=flat&label=idle&labelColor=222222&logo=speedtest&logoColor=5599bb" alt="about 3 MB RAM">
-  <img src="https://img.shields.io/badge/X11%20%2F%20Xlib-005577?style=flat&label=display&labelColor=222222&logo=x.org&logoColor=005577" alt="X11 / Xlib">
-</p>
+Minimal X11 menu launcher. The source is 236 lines of C, Xlib is the only runtime dependency, and configuration happens at compile time. RAM use at idle is about 3 MB. MIT license.
 
 > [!TIP]
-> **Edit the macros in `tmenu.c` and rebuild.** There is no config file and no runtime flags for colors or fonts. Change `FGNORM`, `BGNORM`, `FONT` and run `make`.
+> Edit the macros in `tmenu.c` and rebuild. There is no config file and no runtime flags for colors or fonts. Change `FGNORM`, `BGNORM`, `FONT` and run `make`.
 
 ## Contents
 
@@ -42,7 +31,7 @@ printf 'st\nfirefox\nhtop\n' | tmenu | sh
 ```
 
 > [!NOTE]
-> tmenu reads stdin until EOF. Start it from a terminal without a pipe and nothing appears until you press Ctrl+D. That is expected, not a bug.
+> tmenu reads stdin until EOF. Start it from a terminal without a pipe and nothing appears until you press Ctrl+D.
 >
 > The default launcher wrapper is `tmenu_run`, which scans `$PATH` and caches the result.
 
@@ -58,17 +47,15 @@ I cut out what I do not use: no config file parser, no IPC, no scripting layer, 
 | RAM at idle | ~3 MB on my PC (2.7 MB RSS, 2822 items in the list) |
 | Runtime dependencies | Xlib only |
 | Config | single flat set of macros in `tmenu.c`, no patch stack |
-| Drawing | X core fonts, four colors, no images |
+| Drawing | X core fonts, four colors, no images, no text shaping |
 | IPC / scripting | none |
 | Audit surface | one file, one function per concern |
-
-No text shaping, no color scheme beyond four hex values, no runtime configuration. Read the source, understand the program.
 
 ---
 
 ## Features
 
-What I actually use, nothing extra:
+What I use:
 
 | Category | Details |
 | --- | --- |
@@ -152,7 +139,7 @@ Add to `~/.xinitrc` or a wrapper script:
 printf 'st\nfirefox\nhtop\n' | tmenu | sh
 ```
 
-`tmenu` has no built-in autostart and no display manager integration. It is a filter: pipe a list in, get a line out.
+`tmenu` has no built-in autostart and no display manager integration. It is a filter. Pipe a list in, get a line out.
 
 ### Launcher
 
@@ -215,7 +202,7 @@ I configure tmenu by editing `tmenu.c`. There is no config file, no IPC, no relo
 
 ### Colors
 
-Colors go through `XAllocColor`, so anything `XParseColor` understands works: `#8b0000`, `red`, `rgb:aa/00/00`. A string X cannot parse is fatal, by design, so a typo shows up at startup instead of an unreadable menu.
+Colors go through `XAllocColor`, so anything `XParseColor` understands works: `#8b0000`, `red`, `rgb:aa/00/00`. A string X cannot parse is fatal, so a typo shows up at startup instead of an unreadable menu.
 
 ### Cache
 
@@ -239,7 +226,7 @@ The window is an override-redirect X window, one line tall by default, full scre
 
 ## Contributing
 
-Found a bug, or something just feels off? Open an issue. Steps to reproduce and your setup, that's all I need.
+Open an issue with steps to reproduce and your setup.
 
 <details>
 <summary>Code requirements</summary>
@@ -281,6 +268,3 @@ Found a bug, or something just feels off? Open an issue. Steps to reproduce and 
 | Distro | Link |
 | --- | --- |
 | AUR (Arch) | [aur.archlinux.org/packages/tmenu](https://aur.archlinux.org/packages/tmenu) |
-
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=222222&height=80&section=footer" alt="tmenu footer">
